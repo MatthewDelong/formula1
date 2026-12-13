@@ -63,9 +63,7 @@ export function buildFrontWing(reg, M) {
   for (const z of [S, -S]) addMesh(fw, plateXY(ep, 0.01, z, 0.003), M.carbon);
   // endplate foot / dive plane
   for (const side of [1, -1]) {
-    const foot = plateXY(smoothOutline([[2.78, 0.06], [2.6, 0.05], [2.3, 0.055], [2.25, 0.07], [2.6, 0.075]], 40), 0.06, 0, 0.002);
-    foot.rotateX(Math.PI / 2);
-    foot.translate(0, 0.065 + 0.03, side * (S - 0.028));
+    const foot = plateXY(smoothOutline([[2.78, 0.06], [2.6, 0.05], [2.3, 0.055], [2.25, 0.07], [2.6, 0.075]], 40), 0.06, side * (S - 0.028), 0.002);
     addMesh(fw, foot, M.carbon);
   }
 
