@@ -37,8 +37,8 @@ npm run build    # static build in dist/
 
 ## Sources
 
-FIA 2026 Formula 1 Regulations: Section C [Technical] (Issue 20, 5 Aug 2026) and
-Section B [Sporting] (Issue 07, 25 Jun 2026), updated with WMSC 2027 Technical
-Regulation amendments (Section C). Component classes come from Article C17 /
-Appendix C6. Background from FIA, formula1.com and Pirelli. This is a simplified explainer.
+FIA 2027 Formula 1 Regulations: Section C [Technical] (WMSC Dec 2026 amendments,
+building on the 2026 Section C baseline) and Section B [Sporting] (Issue 02,
+10 Dec 2026). Component classes come from Article C17 / Appendix C6. Background
+from FIA, formula1.com and Pirelli. This is a simplified explainer.
 The regulations themselves are the binding text.
