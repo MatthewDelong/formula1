@@ -1,9 +1,9 @@
 // Rules content for every hoverable part.
 //
 // Source: FIA 2026 Formula 1 Regulations — Section C [Technical] (Issue 20,
-// 5 Aug 2026) and Section B [Sporting] (Issue 07, 25 Jun 2026), with context
-// from FIA / formula1.com / Pirelli communications. Component classes follow
-// Technical Article C17 and Appendix C6. Anything not listed there defaults to
+// 5 Aug 2026) and Section B [Sporting] (Issue 07, 25 Jun 2026), updated with
+// WMSC 2027 Technical Regulation amendments (Section C). Component classes
+// follow Technical Article C17 and Appendix C6. Anything not listed there defaults to
 // a Listed Team Component (LTC). This is a simplified explainer — consult the
 // regulations for the binding wording.
 
@@ -104,7 +104,8 @@ export const PARTS = {
     summary: 'The main source of rear downforce, now without a beam wing.',
     rules: [
       'Up to three elements. All but the front one rotate.',
-      'No beam wing.',
+      'No beam wing; ~20 mm shallower assembly for 2027.',
+      'Dynamic rotation brackets banned for 2027.',
       'Each endplate carries an FIA rain light.',
       'Must pass FIA deflection tests.',
     ],
@@ -146,13 +147,14 @@ export const PARTS = {
     freedom: 3,
     summary: 'Along with the diffuser, the car’s most important aerodynamic surface, now only partially flat.',
     rules: [
-      '150 mm narrower than in 2025.',
+      '150 mm narrower than 2025; T-tray leading edge moved 300 mm aft for 2027.',
+      'Floor leading-edge devices reduced from 5 to 3 for 2027.',
       'Shallower tunnels reduce ground effect and porpoising.',
       'Must fit the FIA reference volumes.',
       'Must pass FIA load and deflection tests.',
     ],
-    numbers: [['Width change', '−150 mm'], ['Downforce (car)', '≈ −30 %']],
-    isNew: 'Partially flat floor.',
+    numbers: [['Width change', '−150 mm'], ['Leading-edge devices', '≤ 3'], ['Downforce (car)', '≈ −30 %']],
+    isNew: '2027: max 3 leading-edge devices and T-tray moved 300 mm aft.',
   },
   diffuser: {
     name: 'Diffuser',
@@ -174,7 +176,7 @@ export const PARTS = {
     freedom: 1,
     summary: 'A wear strip under the floor that stops teams running the car dangerously low.',
     rules: [
-      '10 mm thick when new, in up to three pieces.',
+      '10 mm thick when new, in up to three pieces; front section shortened for 2027.',
       'Must still be 8 mm thick after the race.',
       'Any material with a specific gravity of 1.3–1.45.',
       'Titanium or steel skid at the front.',
@@ -207,7 +209,7 @@ export const PARTS = {
       'Replace the 2022–25 front-wheel arches, now banned.',
     ],
     numbers: [],
-    isNew: 'New device for 2026.',
+    isNew: 'Introduced for the 2026–2027 cycle.',
   },
   'engine-cover': {
     name: 'Engine cover',
@@ -458,15 +460,15 @@ export const PARTS = {
     cat: 'PU',
     group: 'Power unit',
     freedom: 1,
-    summary: 'A 1.6-litre turbocharged V6 that makes about half the car’s power on sustainable fuel.',
+    summary: 'A 1.6-litre turbocharged V6 that makes ~58% of the car’s power on sustainable fuel.',
     rules: [
       '1.6-litre 90° V6, 80 mm bore, compression ratio ≤ 16.',
-      'Fuel energy flow capped at 3000 MJ/h.',
-      '3 per driver per season (4 in 2026), or grid penalties.',
+      'Fuel energy flow increased 5% for 2027 (≈ 3150 MJ/h).',
+      '3 per driver per season, or grid penalties.',
       'Made by Mercedes, Ferrari, Honda, Red Bull Ford and Audi.',
     ],
-    numbers: [['Layout', '1.6 L V6 turbo'], ['ICE power', '≈ 400 kW'], ['PU min. mass', '185 kg']],
-    isNew: 'All-new PU formula.',
+    numbers: [['Layout', '1.6 L V6 turbo'], ['ICE power', '≈ 420 kW'], ['PU min. mass', '185 kg']],
+    isNew: '2027: ICE boosted to 420 kW (+5% fuel flow), 58/42 thermal-electric split.',
   },
   turbo: {
     name: 'Turbocharger',
@@ -475,7 +477,7 @@ export const PARTS = {
     freedom: 1,
     summary: 'A single turbocharger that compresses the intake air, now without an MGU-H.',
     rules: [
-      'No MGU-H from 2026, cutting cost and complexity.',
+      'No MGU-H (removed from 2026), cutting cost and complexity.',
       '3 per driver per season.',
     ],
     numbers: [['MGU-H', 'Removed'], ['Allocation', '3 / season']],
@@ -486,15 +488,15 @@ export const PARTS = {
     cat: 'PU',
     group: 'Power unit',
     freedom: 1,
-    summary: 'Recovers energy under braking and deploys up to 350 kW, about half the car’s power.',
+    summary: 'Recovers energy under braking (up to 375 kW) and deploys up to 300 kW (350 kW in Overtake Mode).',
     rules: [
-      'Up to 350 kW and 500 Nm.',
-      'Recovers up to 8.5 MJ per lap.',
+      'Up to 300 kW standard (350 kW in Overtake Mode) and 500 Nm.',
+      'Harvesting increased to 375 kW for 2027 (up to 8.5 MJ/lap).',
       'Full power fades out by about 290 km/h.',
-      'Overtake Mode, within about 1 s of the car ahead, holds full power to about 337 km/h.',
+      'Overtake Mode, within about 1 s of the car ahead, holds 350 kW to about 337 km/h.',
     ],
-    numbers: [['Power', '350 kW'], ['Torque', '500 Nm'], ['Recharge', '8.5 MJ/lap'], ['Allocation', '2 / season']],
-    isNew: 'Output nearly tripled. Overtake Mode replaces DRS as the overtaking aid.',
+    numbers: [['Power', '300 kW (350 Overtake)'], ['Harvest', '375 kW'], ['Torque', '500 Nm'], ['Allocation', '2 / season']],
+    isNew: '2027: standard deployment 300 kW (350 kW Overtake), harvest raised to 375 kW.',
   },
   'energy-store': {
     name: 'Energy store (battery)',
@@ -543,7 +545,7 @@ export const PARTS = {
     summary: 'An eight-speed sequential gearbox that also carries the rear suspension and crash structure.',
     rules: [
       '8 gears plus reverse. No CVT or automatic shifting.',
-      'Ratios are set before the season, with one change allowed in 2026.',
+      'Gearbox homologation freeze removed for 2027; ratios set for the season.',
       'Customer teams must use the supplier’s ratios.',
       'FIA-supplied torque sensor.',
     ],
@@ -660,7 +662,7 @@ export const OVERVIEW = [
   ['Min. mass', '724 kg + nominal tyre mass (≈ 770 kg)'],
   ['Max. wheelbase', '3400 mm'],
   ['Max. width', '1900 mm'],
-  ['Power', '≈ 400 kW ICE + 350 kW MGU-K'],
+  ['Power', '≈ 420 kW ICE + 300 kW MGU-K (58/42)'],
   ['Aero', '≈ −30 % downforce, ≈ −55 % drag'],
   ['Cost cap', '$215 M (teams)'],
 ];

@@ -1,6 +1,6 @@
 # F1 Rules Explorer
 
-An interactive, explodable 3D Formula 1 car (three.js) that explains the 2026 FIA
+An interactive, explodable 3D Formula 1 car (three.js) that explains the 2027 FIA
 Formula 1 Technical Regulations part by part. The car is procedurally modelled and
 deliberately generic: no team, no logos.
 
@@ -18,9 +18,9 @@ npm run build    # static build in dist/
 - **Rule colours**: tint every part by who designs it (FIA single supplier, defined spec, PU, transferable, open source, team-designed).
 - **X-ray** the bodywork and survival cell to see the fuel cell, battery and engine in place.
 - **Dimensions**: overlay the key regulated measurements.
-- **Active aero**: switch Corner Mode / Straight Mode to animate the 2026 movable wings.
+- **Active aero**: switch Corner Mode / Straight Mode to animate the movable wings.
 - Change the **tyre compound**.
-- **Export the 3D model**: open your browser developer tools console and run `window.__f1.exportCar()` to download the generated 2026 F1 car as a `.glb` file.
+- **Export the 3D model**: open your browser developer tools console and run `window.__f1.exportCar()` to download the generated 2027 F1 car as a `.glb` file.
 
 ## Code map
 
@@ -38,6 +38,7 @@ npm run build    # static build in dist/
 ## Sources
 
 FIA 2026 Formula 1 Regulations: Section C [Technical] (Issue 20, 5 Aug 2026) and
-Section B [Sporting] (Issue 07, 25 Jun 2026). Component classes come from Article C17 /
+Section B [Sporting] (Issue 07, 25 Jun 2026), updated with WMSC 2027 Technical
+Regulation amendments (Section C). Component classes come from Article C17 /
 Appendix C6. Background from FIA, formula1.com and Pirelli. This is a simplified explainer.
 The regulations themselves are the binding text.

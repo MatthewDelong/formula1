@@ -977,7 +977,7 @@ window.__f1 = {
         const link = document.createElement("a");
         link.style.display = "none";
         link.href = URL.createObjectURL(blob);
-        link.download = "f1_2026_model.glb";
+        link.download = "f1_2027_model.glb";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);

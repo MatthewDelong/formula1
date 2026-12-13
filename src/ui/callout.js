@@ -101,7 +101,7 @@ export class Callout {
       <div class="freedom">Team design freedom <div class="bars">${bars}</div><em>${FREEDOM[info.freedom]}</em></div>
       <ul>${info.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
       ${info.numbers?.length ? `<p>${info.numbers.map(([k, v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join(' · ')}</p>` : ''}
-      ${info.isNew ? `<p><b>New for 2026:</b> ${esc(info.isNew)}</p>` : ''}
+      ${info.isNew ? `<p><b>Rule note:</b> ${esc(info.isNew)}</p>` : ''}
     `;
     this.card.querySelector('.close')?.addEventListener('click', () => this.onClose?.());
   }

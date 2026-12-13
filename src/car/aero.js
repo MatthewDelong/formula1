@@ -92,34 +92,33 @@ const RW_MAIN = [
   { z: R - 0.004, x: -2.06, y: 0.84, chord: 0.24, angle: 24, t: 0.1, m: 0.07 },
 ];
 const RW_FLAP1 = [
-  { z: 0, x: -2.3, y: 0.87, chord: 0.14, angle: 36, t: 0.1, m: 0.07 },
-  { z: 0.2, x: -2.3, y: 0.872, chord: 0.14, angle: 37, t: 0.1, m: 0.07 },
-  { z: 0.38, x: -2.295, y: 0.88, chord: 0.135, angle: 40, t: 0.1, m: 0.07 },
-  { z: R - 0.004, x: -2.285, y: 0.9, chord: 0.12, angle: 44, t: 0.1, m: 0.06 },
+  { z: 0, x: -2.3, y: 0.86, chord: 0.14, angle: 36, t: 0.1, m: 0.07 },
+  { z: 0.2, x: -2.3, y: 0.862, chord: 0.14, angle: 37, t: 0.1, m: 0.07 },
+  { z: 0.38, x: -2.295, y: 0.87, chord: 0.135, angle: 40, t: 0.1, m: 0.07 },
+  { z: R - 0.004, x: -2.285, y: 0.89, chord: 0.12, angle: 44, t: 0.1, m: 0.06 },
 ];
 const RW_FLAP2 = [
-  { z: 0, x: -2.39, y: 0.945, chord: 0.085, angle: 55, t: 0.11, m: 0.06 },
-  { z: 0.2, x: -2.39, y: 0.946, chord: 0.085, angle: 56, t: 0.11, m: 0.06 },
-  { z: 0.38, x: -2.385, y: 0.95, chord: 0.08, angle: 58, t: 0.11, m: 0.06 },
-  { z: R - 0.004, x: -2.375, y: 0.96, chord: 0.07, angle: 60, t: 0.11, m: 0.05 },
+  { z: 0, x: -2.39, y: 0.925, chord: 0.085, angle: 55, t: 0.11, m: 0.06 },
+  { z: 0.2, x: -2.39, y: 0.926, chord: 0.085, angle: 56, t: 0.11, m: 0.06 },
+  { z: 0.38, x: -2.385, y: 0.93, chord: 0.08, angle: 58, t: 0.11, m: 0.06 },
+  { z: R - 0.004, x: -2.375, y: 0.94, chord: 0.07, angle: 60, t: 0.11, m: 0.05 },
 ];
 
 export function buildRearWing(reg, M) {
   const rw = reg.part({ id: 'rear-wing', info: 'rear-wing', layer: 'aero', explode: [-1.2, 0.6, 0], delay: 0.15 });
   addMesh(rw, wingElement(mirrorSections(RW_MAIN), { steps: 5, around: 32 }), M.carbon);
 
-  // 2022+ style endplate: short and swept, its lower leading edge curving
-  // into the mainplane tip rather than running down toward the floor
+  // 2022+ style endplate: short and swept, ~20 mm shallower for 2027
   const ep = smoothOutline(
     [
-      [-1.99, 0.8], [-1.985, 0.88], [-2.03, 0.955], [-2.14, 0.99], [-2.36, 0.998],
-      [-2.455, 0.965], [-2.47, 0.83], [-2.42, 0.735], [-2.28, 0.7], [-2.1, 0.72],
+      [-1.99, 0.8], [-1.985, 0.87], [-2.03, 0.935], [-2.14, 0.97], [-2.36, 0.978],
+      [-2.455, 0.945], [-2.47, 0.83], [-2.42, 0.735], [-2.28, 0.7], [-2.1, 0.72],
     ],
     90,
   );
   for (const z of [R + 0.006, -(R + 0.006)]) {
     addMesh(rw, plateXY(ep, 0.012, z, 0.003), M.carbon);
-    // mandatory endplate rain light (2026), between Z = 700 and 870 mm
+    // mandatory endplate rain light (2026+), between Z = 700 and 870 mm
     const l = new THREE.BoxGeometry(0.1, 0.03, 0.004);
     l.translate(-2.43, 0.8, z + Math.sign(z) * 0.0075);
     addMesh(rw, l, M.lightRed, { cast: false });
@@ -147,9 +146,9 @@ export function buildRearWing(reg, M) {
 /* Floor, fences, edge, diffuser, plank                               */
 /* ------------------------------------------------------------------ */
 
-// Floor half-width (z) as a function of x — 150 mm narrower for 2026
+// Floor half-width (z) as a function of x — T-tray / leading edge moved 300 mm aft for 2027
 const FLOOR_OUTLINE = [
-  [1.2, 0.2], [1.14, 0.36], [1.0, 0.5], [0.8, 0.6], [0.55, 0.655], [0.25, 0.675],
+  [0.9, 0.2], [0.85, 0.36], [0.75, 0.5], [0.62, 0.6], [0.45, 0.655], [0.25, 0.675],
   [-0.6, 0.675], [-0.95, 0.66], [-1.15, 0.6], [-1.3, 0.52], [-1.36, 0.5],
 ];
 function floorHalfWidth(x) {
@@ -170,7 +169,7 @@ const FLOOR_Y = REF_Y + 0.006;
 function floorHeight(x, z) {
   const az = Math.abs(z);
   const inTunnel = THREE.MathUtils.smoothstep(az, 0.1, 0.16) * (1 - THREE.MathUtils.smoothstep(az, 0.5, 0.58));
-  const frontRise = THREE.MathUtils.smoothstep(x, 0.35, 1.18) * 0.1;
+  const frontRise = THREE.MathUtils.smoothstep(x, 0.25, 0.88) * 0.1;
   const rearRise = (1 - THREE.MathUtils.smoothstep(x, -1.36, -0.95)) * 0.05;
   return FLOOR_Y + inTunnel * (frontRise + rearRise);
 }
@@ -180,7 +179,7 @@ export function buildFloor(reg, M) {
   const rings = [];
   const nz = 48;
   for (let i = 0; i <= 60; i++) {
-    const x = 1.2 - (i / 60) * 2.56;
+    const x = 0.9 - (i / 60) * 2.26;
     const hw = floorHalfWidth(x);
     const ring = [];
     for (let j = 0; j <= nz; j++) {
@@ -215,16 +214,16 @@ export function buildFloor(reg, M) {
     addMesh(floor, loftRings(ew, { closed: false }), M.carbon);
   }
 
-  // underfloor fences at the tunnel inlets
-  for (const zf of [0.17, 0.27, 0.37, 0.47]) {
+  // underfloor fences at the tunnel inlets (capped at 3 devices per side for 2027)
+  for (const zf of [0.18, 0.32, 0.46]) {
     for (const side of [1, -1]) {
-      const x0 = 1.18;
+      const x0 = 0.88;
       const hTop = floorHeight(x0, zf) - FLOOR_Y;
       const outline = [
         [x0, FLOOR_Y - 0.004],
         [x0 + 0.005, FLOOR_Y + hTop],
-        [0.3, FLOOR_Y + 0.004],
-        [0.55, FLOOR_Y - 0.004],
+        [0.2, FLOOR_Y + 0.004],
+        [0.45, FLOOR_Y - 0.004],
       ];
       const fence = plateXY(outline, 0.006, 0, 0.001);
       fence.rotateY(side * 0.08 * (zf / 0.47));
@@ -267,13 +266,13 @@ export function buildFloor(reg, M) {
     }
   }
 
-  /* Plank and skids */
+  /* Plank and skids (front section shortened 300 mm for 2027) */
   const plank = reg.part({ id: 'plank', info: 'plank', layer: 'aero', explode: [0, -1.05, 0], delay: 0.0 });
-  const pg = new THREE.BoxGeometry(2.25, PLANK_T, 0.3);
-  pg.translate(-0.12, REF_Y - PLANK_T / 2, 0);
+  const pg = new THREE.BoxGeometry(1.95, PLANK_T, 0.3);
+  pg.translate(-0.27, REF_Y - PLANK_T / 2, 0);
   addMesh(plank, pg, M.plank);
   // three 34 mm inspection holes, front one with a mandatory metal skid
-  const holes = [0.85, -0.2, -1.05];
+  const holes = [0.55, -0.2, -1.05];
   holes.forEach((x, i) => {
     const skid = new THREE.CylinderGeometry(0.03, 0.03, PLANK_T + 0.002, 24);
     skid.translate(x, REF_Y - PLANK_T / 2, 0);

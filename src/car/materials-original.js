@@ -196,7 +196,7 @@ function sidewallTextTexture() {
         g.fillText('RACING SLICK', x, h * 0.53);
       } else {
         g.font = `600 ${h * 0.4}px "Inter Tight", Arial, sans-serif`;
-        g.fillText('F1 · 2026 · 18"', x, h * 0.53);
+        g.fillText('F1 · 2027 · 18"', x, h * 0.53);
       }
     }
     tex.needsUpdate = true;
